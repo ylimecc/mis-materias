@@ -31,6 +31,16 @@
         <GridLayout
           columns="auto, *"
           class="nt-drawer__list-item"
+          [class.-selected]="isComponentSelected('/materias')"
+          (tap)="onNavItemTap('/materias')"
+        >
+          <Label col="0" text="&#xf19d;" class="nt-icon fas"></Label>
+          <Label col="1" text="Materias" class="p-r-10"></Label>
+        </GridLayout>
+
+        <GridLayout
+          columns="auto, *"
+          class="nt-drawer__list-item"
           [class.-selected]="isComponentSelected('/search')"
           (tap)="onNavItemTap('/search')"
         >

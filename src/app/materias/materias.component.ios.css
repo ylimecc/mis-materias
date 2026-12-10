@@ -1,0 +1,11 @@
+/* iOS: filas planas con línea divisoria, estilo de lista nativa */
+.materia-item {
+  border-bottom-width: 1;
+  border-bottom-color: #c7c7cc;
+  padding: 12;
+}
+
+.materia-nombre {
+  font-weight: bold;
+  color: #007aff;
+}

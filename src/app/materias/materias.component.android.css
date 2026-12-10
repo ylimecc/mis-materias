@@ -1,0 +1,12 @@
+/* Android: tarjetas con fondo verde claro */
+.materia-item {
+  background-color: #e8f5e9;
+  border-radius: 8;
+  padding: 15;
+  margin-bottom: 10;
+}
+
+.materia-nombre {
+  font-weight: bold;
+  color: #2e7d32;
+}

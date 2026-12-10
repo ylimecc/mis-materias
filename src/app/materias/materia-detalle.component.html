@@ -1,0 +1,11 @@
+<ActionBar class="action-bar" title="Detalle">
+  <NavigationButton text="Atrás" android.systemIcon="ic_menu_back"></NavigationButton>
+</ActionBar>
+
+<StackLayout class="p-20" *ngIf="materia">
+  <Image src="res://ic_materia" width="96" height="96" class="m-b-20"></Image>
+  <Label [text]="materia.nombre" class="h2" textWrap="true"></Label>
+  <Label [text]="'Hora: ' + materia.hora"></Label>
+  <Label [text]="'Modalidad: ' + materia.modalidad"></Label>
+  <Label [text]="plataforma" class="m-t-20" *ngIf="plataforma"></Label>
+</StackLayout>

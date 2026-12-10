@@ -1,0 +1,17 @@
+<ActionBar class="action-bar">
+  <NavigationButton visibility="hidden"></NavigationButton>
+  <GridLayout columns="50, *">
+    <Label class="action-bar-title" text="Mis materias" colSpan="2"></Label>
+
+    <Label class="fas" text="&#xf0c9;" (tap)="onDrawerButtonTap()"></Label>
+  </GridLayout>
+</ActionBar>
+
+<ScrollView>
+  <StackLayout class="p-15">
+    <StackLayout *ngFor="let materia of materias" class="materia-item" (tap)="verDetalle(materia.id)">
+      <Label [text]="materia.nombre" class="materia-nombre"></Label>
+      <Label [text]="materia.hora + ' · ' + materia.modalidad"></Label>
+    </StackLayout>
+  </StackLayout>
+</ScrollView>
