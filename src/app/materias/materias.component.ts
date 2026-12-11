@@ -1,6 +1,6 @@
 import { Component, ElementRef, OnInit, ViewChild } from '@angular/core'
 import { RadSideDrawer } from 'nativescript-ui-sidedrawer'
-import { Application, Color, Dialogs, GestureEventData, ItemEventData, ListView, View } from '@nativescript/core'
+import { Application, Color, Dialogs, GestureEventData, ItemEventData, ListView, ObservableArray, View } from '@nativescript/core'
 import { RouterExtensions } from '@nativescript/angular'
 import { PullToRefresh } from '@nativescript-community/ui-pulltorefresh'
 import { Materia, MateriasService, MODALIDADES } from '../materias.service'
@@ -13,7 +13,8 @@ import { toast } from '../toast'
   styleUrls: ['./materias.component.css'],
 })
 export class MateriasComponent implements OnInit {
-  materias: Materia[] = []
+  // ObservableArray: el ListView se entera solo de cada elemento agregado
+  materias = new ObservableArray<Materia>()
   @ViewChild('lista') lista: ElementRef<ListView>
 
   // Angular inyecta el service aquí (inyección de dependencias)
@@ -23,12 +24,12 @@ export class MateriasComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.materias = this.materiasService.getAll()
+    this.materias.push(...this.materiasService.getAll())
   }
 
   // Navegación listado -> detalle con RouterExtensions.navigate
   verDetalle(args: ItemEventData): void {
-    const materia = this.materias[args.index]
+    const materia = this.materias.getItem(args.index)
     this.routerExtensions.navigate(['/materias/detalle', materia.id])
   }
 
@@ -36,7 +37,7 @@ export class MateriasComponent implements OnInit {
     const pull = <PullToRefresh>args.object
     setTimeout(() => {
       const nueva = this.materiasService.agregarAleatoria()
-      this.materias = [...this.materiasService.getAll()]
+      this.materias.unshift(nueva)
       pull.refreshing = false
       toast('Nueva materia: ' + nueva.nombre)
     }, 1000)

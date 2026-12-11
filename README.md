@@ -34,15 +34,25 @@ Versiones: NativeScript 9.1 y Angular 22.
 | 7 | Validador personalizado con directiva Angular | `src/app/search/min-len.directive.ts` (`minLen="3"`, registrado con `NG_VALIDATORS`) |
 | 8 | Detección de gestos | `(longPress)` en el ícono de estrella de cada materia |
 | 9 | Animación en un ícono | `toggleFavorita()`: la estrella rota 360°, crece y cambia de color |
-| 10 | Splash screen personalizado para Android | `App_Resources/Android/src/main/res/drawable-nodpi/splash_screen.xml` (fondo verde `splash_fondo` + ícono `ic_materia`) |
+| 10 | Splash screen personalizado para Android | `App_Resources/Android/src/main/res/drawable-nodpi/splash_screen.xml` (fondo verde claro `splash_fondo` + ícono `ic_materia`) y `values-v31/styles.xml` para el splash de Android 12+ |
 
-## Capturas (emulador Android)
+## Capturas del módulo 1 (emulador Android)
 
 | Menú lateral | Lista | Detalle |
 |---|---|---|
 | ![Menú](capturas/1-menu-lateral.png) | ![Lista](capturas/2-lista-materias.png) | ![Detalle](capturas/3-detalle.png) |
 
 El CSS de iOS no está probado en un dispositivo porque desarrollé en Windows.
+
+## Capturas del módulo 2 (emulador Android 14)
+
+| Splash | Pull to refresh + toast | Diálogo action |
+|---|---|---|
+| ![Splash](capturas/4-splash.png) | ![Pull to refresh](capturas/5-pull-to-refresh.png) | ![Action](capturas/6-dialogo-action.png) |
+
+| Long press + animación | Validador personalizado | Búsqueda con Flexbox |
+|---|---|---|
+| ![Favorita](capturas/7-favorita-long-press.png) | ![Validador](capturas/8-validador.png) | ![Búsqueda](capturas/9-busqueda-flexbox.png) |
 
 ## Cómo correrlo
 

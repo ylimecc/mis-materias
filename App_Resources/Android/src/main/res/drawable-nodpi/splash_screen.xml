@@ -1,4 +1,4 @@
-<!-- Splash personalizado: fondo verde de la app + ícono de materias al centro -->
+<!-- Splash personalizado: fondo verde claro de la app + ícono de materias al centro -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android" android:gravity="fill">
     <item>
         <color android:color="@color/splash_fondo" />

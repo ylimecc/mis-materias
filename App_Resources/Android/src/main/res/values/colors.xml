@@ -12,5 +12,5 @@
     <!-- this is unused in the default themes, so we might want to remove it? -->
     <!-- <color name="ns_blue">#272734</color> -->
     <!-- Fondo del splash screen personalizado -->
-    <color name="splash_fondo">#2E7D32</color>
+    <color name="splash_fondo">#E8F5E9</color>
 </resources>
