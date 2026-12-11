@@ -1,19 +1,29 @@
-import { Component, OnInit } from '@angular/core'
+import { Component } from '@angular/core'
 import { RadSideDrawer } from 'nativescript-ui-sidedrawer'
-import { Application } from '@nativescript/core'
+import { Application, ApplicationSettings } from '@nativescript/core'
+import { RouterExtensions } from '@nativescript/angular'
 
 @Component({
   standalone: false,
   selector: 'Settings',
   templateUrl: './settings.component.html',
+  styles: [
+    '.etiqueta { color: #757575; font-size: 14; }',
+    '.valor { font-size: 24; font-weight: bold; margin: 5 0 20 0; }',
+  ],
 })
-export class SettingsComponent implements OnInit {
-  constructor() {
-    // Use the component constructor to inject providers.
+export class SettingsComponent {
+  usuario = ''
+
+  constructor(private routerExtensions: RouterExtensions) {}
+
+  // (loaded) también se dispara al volver de la pantalla de edición
+  cargar(): void {
+    this.usuario = ApplicationSettings.getString('usuario', 'Invitado')
   }
 
-  ngOnInit(): void {
-    // Init your component properties here.
+  editar(): void {
+    this.routerExtensions.navigate(['/settings/editar'])
   }
 
   onDrawerButtonTap(): void {

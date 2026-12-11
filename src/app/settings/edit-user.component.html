@@ -1,0 +1,9 @@
+<ActionBar class="action-bar" title="Editar nombre">
+  <NavigationButton text="Atrás" android.systemIcon="ic_menu_back"></NavigationButton>
+</ActionBar>
+
+<StackLayout class="p-20">
+  <Label text="Nombre de usuario" class="etiqueta"></Label>
+  <TextField [(ngModel)]="usuario" hint="Escribe tu nombre" class="input" returnKeyType="done"></TextField>
+  <Button text="Guardar" class="-primary m-t-20" [isEnabled]="usuario.trim().length > 0" (tap)="guardar()"></Button>
+</StackLayout>

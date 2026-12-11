@@ -1,6 +1,6 @@
 # Mis materias
 
-Proyecto de los módulos 1 y 2 del curso "Desarrollo de Aplicaciones Mobile Multiplataforma con NativeScript, Angular y Redux" (Coursera, Universidad Austral).
+Proyecto de los módulos 1, 2 y 3 del curso "Desarrollo de Aplicaciones Mobile Multiplataforma con NativeScript, Angular y Redux" (Coursera, Universidad Austral).
 
 La app parte del template `@nativescript/template-drawer-navigation-ng` y le agrega una sección "Materias" en el menú lateral. Muestra las cuatro materias que llevo este periodo en la UNAH y, al tocar una, abre su detalle.
 
@@ -36,6 +36,21 @@ Versiones: NativeScript 9.1 y Angular 22.
 | 9 | Animación en un ícono | `toggleFavorita()`: la estrella rota 360°, crece y cambia de color |
 | 10 | Splash screen personalizado para Android | `App_Resources/Android/src/main/res/drawable-nodpi/splash_screen.xml` (fondo verde claro `splash_fondo` + ícono `ic_materia`) y `values-v31/styles.xml` para el splash de Android 12+ |
 
+## Módulo 3: dónde está cada punto
+
+| # | Punto | Dónde |
+|---|---|---|
+| 1 | App Express con un webservice GET que filtra por querystring | `server/index.js`: `GET /materias?q=texto` |
+| 2 | Listado con formulario de búsqueda (caja de texto y botón) que filtra | `src/app/search/search.component.html` (TextField + botón "Buscar") |
+| 3 | Variable de configuración con la URL de ngrok | `src/app/config.ts` (`apiUrl`) |
+| 4 | Service de Angular que hace la petición HTTP | `src/app/materias-api.service.ts` (`HttpClient`), el componente solo lo llama |
+| 5 | Settings que lee el nombre de usuario de forma persistente | `src/app/settings/settings.component.ts` (`ApplicationSettings.getString('usuario')`) |
+| 6 | Pantalla para editar el nombre y persistirlo | `src/app/settings/edit-user.component.ts` (`ApplicationSettings.setString`) |
+| 7 | Ícono para guardar como favorito en el listado de búsqueda | Corazón en cada resultado → `FavoritosService.toggle()` (guardado en `ApplicationSettings`) |
+| 8 | Favoritos listados en la sección "Favoritos" | `src/app/featured/featured.component.*` |
+| 9 | Botón "Leer ahora" que despacha una action de Redux | `leerAhora()` en `featured.component.ts` → `store.dispatch(leerAhora(...))`; action y reducer en `src/app/leidos.store.ts` (NgRx) |
+| 10 | En la pantalla principal, lista reactiva con `select` del store | `src/app/home/home.component.ts`: `store.select(selectLeidos)` + `async` pipe |
+
 ## Capturas del módulo 1 (emulador Android)
 
 | Menú lateral | Lista | Detalle |
@@ -54,7 +69,29 @@ El CSS de iOS no está probado en un dispositivo porque desarrollé en Windows.
 |---|---|---|
 | ![Favorita](capturas/7-favorita-long-press.png) | ![Validador](capturas/8-validador.png) | ![Búsqueda](capturas/9-busqueda-flexbox.png) |
 
+## Capturas del módulo 3 (emulador Android 14)
+
+| Búsqueda desde la API | Filtro "dat" + favorito | Favoritos con "Leer ahora" |
+|---|---|---|
+| ![API](capturas/10-busqueda-api.png) | ![Filtro](capturas/11-filtro-favorito.png) | ![Favoritos](capturas/12-favoritos-leer-ahora.png) |
+
+| Inicio (store de Redux) | Editar usuario | Ajustes |
+|---|---|---|
+| ![Inicio](capturas/13-inicio-redux.png) | ![Editar](capturas/14-editar-usuario.png) | ![Ajustes](capturas/15-ajustes.png) |
+
 ## Cómo correrlo
+
+1. Levanta la API:
+
+```
+cd server
+npm install
+npm start
+```
+
+2. Opcional, con ngrok: corre `ngrok http 3000` y pega la URL que te da en `src/app/config.ts`. En el emulador de Android no hace falta: `http://10.0.2.2:3000` ya apunta a tu PC.
+
+3. En otra terminal, en la raíz del proyecto:
 
 ```
 npm install

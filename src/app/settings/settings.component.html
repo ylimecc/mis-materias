@@ -1,13 +1,15 @@
 <ActionBar class="action-bar">
   <NavigationButton visibility="hidden"></NavigationButton>
   <GridLayout columns="50, *">
-    <Label class="action-bar-title" text="Settings" colSpan="2"></Label>
+    <Label class="action-bar-title" text="Ajustes" colSpan="2"></Label>
 
     <Label class="fas" text="&#xf0c9;" (tap)="onDrawerButtonTap()"></Label>
   </GridLayout>
 </ActionBar>
 
-<GridLayout class="page__content">
-  <Label class="page__content-icon fas" text="&#xf013;"></Label>
-  <Label class="page__content-placeholder" text="<!-- Page content goes here -->"></Label>
-</GridLayout>
+<StackLayout class="p-20" (loaded)="cargar()">
+  <Label text="Nombre de usuario" class="etiqueta"></Label>
+  <!-- Se lee de ApplicationSettings: se conserva al cerrar la app -->
+  <Label [text]="usuario" class="valor"></Label>
+  <Button text="Editar nombre" class="-primary" (tap)="editar()"></Button>
+</StackLayout>

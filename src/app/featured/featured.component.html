@@ -1,13 +1,30 @@
 <ActionBar class="action-bar">
   <NavigationButton visibility="hidden"></NavigationButton>
   <GridLayout columns="50, *">
-    <Label class="action-bar-title" text="Featured" colSpan="2"></Label>
+    <Label class="action-bar-title" text="Favoritos" colSpan="2"></Label>
 
     <Label class="fas" text="&#xf0c9;" (tap)="onDrawerButtonTap()"></Label>
   </GridLayout>
 </ActionBar>
 
-<GridLayout class="page__content">
-  <Label class="page__content-icon fas" text="&#xf005;"></Label>
-  <Label class="page__content-placeholder" text="<!-- Page content goes here -->"></Label>
+<GridLayout rows="*" class="p-15" (loaded)="cargar()">
+  <Label
+    *ngIf="favoritos.length === 0"
+    text="Aún no tienes favoritos. Márcalos con el corazón en Buscar."
+    textWrap="true"
+    class="vacio"
+  ></Label>
+
+  <!-- Favoritos guardados; "Leer ahora" despacha una action al store de Redux -->
+  <ListView *ngIf="favoritos.length > 0" [items]="favoritos">
+    <ng-template let-materia="item">
+      <GridLayout columns="*, auto" class="favorito-item">
+        <StackLayout col="0" verticalAlignment="center">
+          <Label [text]="materia.nombre" class="favorito-nombre" textWrap="true"></Label>
+          <Label [text]="materia.hora + ' · ' + materia.modalidad"></Label>
+        </StackLayout>
+        <Button col="1" text="Leer ahora" class="-primary -rounded-sm" (tap)="leerAhora(materia)"></Button>
+      </GridLayout>
+    </ng-template>
+  </ListView>
 </GridLayout>

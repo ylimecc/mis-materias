@@ -1,13 +1,26 @@
 <ActionBar class="action-bar">
   <NavigationButton visibility="hidden"></NavigationButton>
   <GridLayout columns="50, *">
-    <Label class="action-bar-title" text="Home" colSpan="2"></Label>
+    <Label class="action-bar-title" text="Inicio" colSpan="2"></Label>
 
     <Label class="fas" text="&#xf0c9;" (tap)="onDrawerButtonTap()"></Label>
   </GridLayout>
 </ActionBar>
 
-<GridLayout class="page__content">
-  <Label class="page__content-icon fas" text="&#xf015;"></Label>
-  <Label class="page__content-placeholder" text="<!-- Page content goes here -->"></Label>
+<GridLayout rows="auto, auto, *" class="p-15">
+  <Label row="0" [text]="'Hola, ' + usuario" class="saludo"></Label>
+  <Label row="1" text="Leídas recientemente" class="subtitulo"></Label>
+
+  <!-- Se actualiza solo: store.select de Redux + async pipe -->
+  <ListView row="2" *ngIf="(leidos$ | async)?.length; else vacio" [items]="leidos$ | async">
+    <ng-template let-materia="item">
+      <StackLayout class="leido-item">
+        <Label [text]="materia.nombre" class="leido-nombre" textWrap="true"></Label>
+        <Label [text]="materia.hora + ' · ' + materia.modalidad"></Label>
+      </StackLayout>
+    </ng-template>
+  </ListView>
+  <ng-template #vacio>
+    <Label row="2" text="Toca &quot;Leer ahora&quot; en Favoritos para verlas aquí." textWrap="true" verticalAlignment="top" class="vacio"></Label>
+  </ng-template>
 </GridLayout>
