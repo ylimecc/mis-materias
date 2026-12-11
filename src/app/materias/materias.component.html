@@ -7,11 +7,28 @@
   </GridLayout>
 </ActionBar>
 
-<ScrollView>
-  <StackLayout class="p-15">
-    <StackLayout *ngFor="let materia of materias" class="materia-item" (tap)="verDetalle(materia.id)">
-      <Label [text]="materia.nombre" class="materia-nombre"></Label>
-      <Label [text]="materia.hora + ' · ' + materia.modalidad"></Label>
-    </StackLayout>
-  </StackLayout>
-</ScrollView>
+<!-- Pull to refresh: al deslizar hacia abajo se agrega una materia aleatoria -->
+<PullToRefresh (refresh)="refrescar($event)">
+  <ListView #lista [items]="materias" (itemTap)="verDetalle($any($event))" class="p-15">
+    <ng-template let-materia="item">
+      <GridLayout columns="*, auto, auto" class="materia-item">
+        <StackLayout col="0">
+          <Label [text]="materia.nombre" class="materia-nombre" textWrap="true"></Label>
+          <Label [text]="materia.hora + ' · ' + materia.modalidad"></Label>
+        </StackLayout>
+
+        <!-- Gesto long press + animación de rotación: marca como favorita -->
+        <Label
+          col="1"
+          class="fas icono"
+          [class.favorita]="materia.favorita"
+          text="&#xf005;"
+          (longPress)="toggleFavorita($any($event), materia)"
+        ></Label>
+
+        <!-- Diálogo de tipo "action" para cambiar la modalidad -->
+        <Label col="2" class="fas icono" text="&#xf02b;" (tap)="cambiarModalidad(materia)"></Label>
+      </GridLayout>
+    </ng-template>
+  </ListView>
+</PullToRefresh>

@@ -1,6 +1,6 @@
 # Mis materias
 
-Proyecto del módulo 1 del curso "Desarrollo de Aplicaciones Mobile Multiplataforma con NativeScript, Angular y Redux" (Coursera, Universidad Austral).
+Proyecto de los módulos 1 y 2 del curso "Desarrollo de Aplicaciones Mobile Multiplataforma con NativeScript, Angular y Redux" (Coursera, Universidad Austral).
 
 La app parte del template `@nativescript/template-drawer-navigation-ng` y le agrega una sección "Materias" en el menú lateral. Muestra las cuatro materias que llevo este periodo en la UNAH y, al tocar una, abre su detalle.
 
@@ -16,10 +16,25 @@ Versiones: NativeScript 9.1 y Angular 22.
 | 4 | Submódulo de ruteo propio | `src/app/materias/materias-routing.module.ts` (`forChild`, rutas `''` y `detalle/:id`) |
 | 5 | Integrado al side drawer | Ítem "Materias" en `src/app/app.component.html` |
 | 6 | Service global con inyección de dependencias | `src/app/materias.service.ts` (`providedIn: 'root'`), inyectado en los dos componentes |
-| 7 | Vista con `*ngFor` | `src/app/materias/materias.component.html` |
+| 7 | Vista de listado | `src/app/materias/materias.component.html` (en el módulo 2 pasó de `*ngFor` a `ListView`) |
 | 8 | CSS distinto para Android e iOS | `materias.component.android.css` y `materias.component.ios.css` |
 | 9 | Ícono propio en App_Resources | `App_Resources/Android/src/main/res/drawable-*/ic_materia.png`, usado como `res://ic_materia` |
 | 10 | Variable asignada solo en Android | `materia-detalle.component.ts`, dentro de `if (isAndroid)` |
+
+## Módulo 2: dónde está cada punto
+
+| # | Punto | Dónde |
+|---|---|---|
+| 1 | Página de búsqueda con `ListView` y plantilla anidada con `FlexboxLayout` | `src/app/search/search.component.html` |
+| 2 | Navegación listado → detalle con `RouterExtensions.navigate` | `verDetalle()` en `src/app/materias/materias.component.ts` (evento `itemTap` del `ListView`) |
+| 3 | Pull to refresh (plugin `@nativescript-community/ui-pulltorefresh`) que agrega materias aleatorias | `<PullToRefresh>` en `materias.component.html`, `refrescar()` en el componente y `agregarAleatoria()` en `materias.service.ts` |
+| 4 | Diálogo `action` que modifica un atributo del objeto | Ícono de etiqueta en cada materia → `cambiarModalidad()` cambia `materia.modalidad` |
+| 5 | Toast | `src/app/toast.ts` (Toast nativo de Android), usado al refrescar, cambiar modalidad y marcar favorita |
+| 6 | Two way binding `[()]` | `[(ngModel)]="texto"` en el buscador de `search.component.html` |
+| 7 | Validador personalizado con directiva Angular | `src/app/search/min-len.directive.ts` (`minLen="3"`, registrado con `NG_VALIDATORS`) |
+| 8 | Detección de gestos | `(longPress)` en el ícono de estrella de cada materia |
+| 9 | Animación en un ícono | `toggleFavorita()`: la estrella rota 360°, crece y cambia de color |
+| 10 | Splash screen personalizado para Android | `App_Resources/Android/src/main/res/drawable-nodpi/splash_screen.xml` (fondo verde `splash_fondo` + ícono `ic_materia`) |
 
 ## Capturas (emulador Android)
 

@@ -1,13 +1,41 @@
 <ActionBar class="action-bar">
   <NavigationButton visibility="hidden"></NavigationButton>
   <GridLayout columns="50, *">
-    <Label class="action-bar-title" text="Search" colSpan="2"></Label>
+    <Label class="action-bar-title" text="Buscar materias" colSpan="2"></Label>
 
     <Label class="fas" text="&#xf0c9;" (tap)="onDrawerButtonTap()"></Label>
   </GridLayout>
 </ActionBar>
 
-<GridLayout class="page__content">
-  <Label class="page__content-icon fas" text="&#xf002;"></Label>
-  <Label class="page__content-placeholder" text="<!-- Page content goes here -->"></Label>
+<GridLayout rows="auto, auto, *" class="p-15">
+  <!-- Two way binding [()] + validador personalizado minLen -->
+  <TextField
+    row="0"
+    hint="Escribe al menos 3 letras"
+    [(ngModel)]="texto"
+    #busqueda="ngModel"
+    (ngModelChange)="filtrar(busqueda.valid)"
+    minLen="3"
+    class="input"
+  ></TextField>
+
+  <Label
+    row="1"
+    *ngIf="busqueda.errors?.minLen"
+    class="error"
+    [text]="'Faltan ' + (busqueda.errors.minLen.requerido - busqueda.errors.minLen.actual) + ' letra(s)'"
+  ></Label>
+
+  <!-- ListView con plantilla anidada usando FlexboxLayout -->
+  <ListView row="2" [items]="resultados">
+    <ng-template let-materia="item">
+      <FlexboxLayout flexDirection="row" alignItems="center" class="resultado">
+        <Image src="res://ic_materia" width="40" height="40" flexShrink="0"></Image>
+        <FlexboxLayout flexDirection="column" flexGrow="1" class="m-l-10">
+          <Label [text]="materia.nombre" class="resultado-nombre" textWrap="true"></Label>
+          <Label [text]="materia.hora + ' · ' + materia.modalidad"></Label>
+        </FlexboxLayout>
+      </FlexboxLayout>
+    </ng-template>
+  </ListView>
 </GridLayout>

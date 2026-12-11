@@ -10,3 +10,14 @@
   font-weight: bold;
   color: #2e7d32;
 }
+
+.icono {
+  font-size: 22;
+  color: #9e9e9e;
+  padding: 0 10;
+  vertical-align: center;
+}
+
+.icono.favorita {
+  color: #f9a825;
+}
