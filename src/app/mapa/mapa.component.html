@@ -1,0 +1,11 @@
+﻿<ActionBar class="action-bar">
+  <NavigationButton visibility="hidden"></NavigationButton>
+  <GridLayout columns="50, *">
+    <Label class="action-bar-title" text="Mapa" colSpan="2"></Label>
+
+    <Label class="fas" text="&#xf0c9;" (tap)="onDrawerButtonTap()"></Label>
+  </GridLayout>
+</ActionBar>
+
+<!-- Google Maps (plugin @nativescript/google-maps); la API key está en App_Resources/Android/src/main/res/values/google_maps.xml -->
+<MapView [lat]="lat" [lng]="lng" [zoom]="16" (ready)="onReady($any($event))" (markerTap)="onMarkerTap($any($event))"></MapView>

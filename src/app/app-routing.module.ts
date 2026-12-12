@@ -25,6 +25,10 @@ const routes: Routes = [
     loadChildren: () => import('~/app/featured/featured.module').then((m) => m.FeaturedModule),
   },
   {
+    path: 'mapa',
+    loadChildren: () => import('~/app/mapa/mapa.module').then((m) => m.MapaModule),
+  },
+  {
     path: 'settings',
     loadChildren: () => import('~/app/settings/settings.module').then((m) => m.SettingsModule),
   },

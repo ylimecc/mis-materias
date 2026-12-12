@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<testsuite name="Chrome Headless 159.0.0.0 (Windows 10)" package="" timestamp="2026-12-12T00:30:40" id="0" hostname="ylime" tests="5" errors="0" failures="0" time="0.008">
+  <properties>
+    <property name="browser.fullName" value="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"/>
+  </properties>
+  <testcase name="leidosReducer agrega la materia al despachar leerAhora" time="0.003" classname="leidosReducer"/>
+  <testcase name="leidosReducer no repite una materia ya leída, solo la sube" time="0.001" classname="leidosReducer"/>
+  <testcase name="leidosReducer pone la más reciente arriba" time="0.001" classname="leidosReducer"/>
+  <testcase name="leidosReducer ignora acciones que no son suyas" time="0.002" classname="leidosReducer"/>
+  <testcase name="leidosReducer empieza con la lista vacía" time="0.001" classname="leidosReducer"/>
+  <system-out>
+    <![CDATA[
+]]>
+  </system-out>
+  <system-err/>
+</testsuite>

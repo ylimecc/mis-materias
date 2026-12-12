@@ -10,16 +10,19 @@ import { RouterExtensions } from '@nativescript/angular'
   styles: [
     '.etiqueta { color: #757575; font-size: 14; }',
     '.valor { font-size: 24; font-weight: bold; margin: 5 0 20 0; }',
+    '.token { font-size: 12; color: #424242; }',
   ],
 })
 export class SettingsComponent {
   usuario = ''
+  token = ''
 
   constructor(private routerExtensions: RouterExtensions) {}
 
   // (loaded) también se dispara al volver de la pantalla de edición
   cargar(): void {
     this.usuario = ApplicationSettings.getString('usuario', 'Invitado')
+    this.token = ApplicationSettings.getString('fcmToken', 'Todavía no hay token')
   }
 
   editar(): void {

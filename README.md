@@ -51,6 +51,21 @@ Versiones: NativeScript 9.1 y Angular 22.
 | 9 | Botón "Leer ahora" que despacha una action de Redux | `leerAhora()` en `featured.component.ts` → `store.dispatch(leerAhora(...))`; action y reducer en `src/app/leidos.store.ts` (NgRx) |
 | 10 | En la pantalla principal, lista reactiva con `select` del store | `src/app/home/home.component.ts`: `store.select(selectLeidos)` + `async` pipe |
 
+## Módulo 4: dónde está cada punto
+
+| # | Punto | Dónde |
+|---|---|---|
+| 1 | Token de Firebase con mis propias llaves, para mandar notificaciones desde la consola | `src/app/notificaciones.ts` (`firebase().messaging().getToken()`), llaves en `App_Resources/Android/google-services.json` (proyecto `mis-materias-8712b`). El token sale en el log y en **Ajustes** |
+| 2 | Toast cuando llega cada notificación | `messaging.onMessage(...)` → `toast(titulo: texto)` en `src/app/notificaciones.ts` |
+| 3 | social-share de texto | `compartirTexto()` en `src/app/browse/browse.component.ts` (sección **Cámara**) |
+| 4 | social-share de imagen | `compartirLogo()` en `browse.component.ts` (`shareImage`) |
+| 5 | Plugin de cámara que toma fotos | `tomarFoto()` en `browse.component.ts` (`@nativescript/camera`) |
+| 6 | La foto de la cámara se puede compartir | `compartirFoto()` en `browse.component.ts` |
+| 7 | Plugin de Google Maps configurado con mi cuenta | `@nativescript/google-maps`; API key en `App_Resources/Android/src/main/res/values/google_maps.xml` (restringida a esta app y a Maps SDK for Android) y `AndroidManifest.xml` |
+| 8 | Marcador en el mapa | `onReady()` en `src/app/mapa/mapa.component.ts` (UNAH, Ciudad Universitaria) |
+| 9 | Suite de Jasmine para un reducer de Redux | `tests/leidos.reducer.spec.ts` (5 pruebas de `leidosReducer`) |
+| 10 | Karma JUnit Reporter con archivo de salida | `karma.conf.js` → `reports/junit/resultados.xml`. Se corre con `npm run test:unit` |
+
 ## Capturas del módulo 1 (emulador Android)
 
 | Menú lateral | Lista | Detalle |
@@ -78,6 +93,18 @@ El CSS de iOS no está probado en un dispositivo porque desarrollé en Windows.
 | Inicio (store de Redux) | Editar usuario | Ajustes |
 |---|---|---|
 | ![Inicio](capturas/13-inicio-redux.png) | ![Editar](capturas/14-editar-usuario.png) | ![Ajustes](capturas/15-ajustes.png) |
+
+## Capturas del módulo 4 (emulador Android 14 con Google APIs)
+
+| Cámara y compartir | Compartir texto | Foto tomada |
+|---|---|---|
+| ![Cámara](capturas/16-camara-compartir.png) | ![Texto](capturas/17-compartir-texto.png) | ![Foto](capturas/18-foto-camara.png) |
+
+| Compartir la foto | Token de Firebase | Mapa con marcador | Toast de notificación |
+|---|---|---|---|
+| ![Compartir foto](capturas/19-compartir-foto.png) | ![Token](capturas/20-token-firebase.png) | ![Mapa](capturas/21-mapa-marcador.png) | ![Toast](capturas/22-toast-notificacion.png) |
+
+Pruebas: `npm run test:unit` corre las 5 pruebas en Chrome headless (5/5 pasan) y escribe `reports/junit/resultados.xml`.
 
 ## Cómo correrlo
 

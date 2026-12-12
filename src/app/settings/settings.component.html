@@ -12,4 +12,8 @@
   <!-- Se lee de ApplicationSettings: se conserva al cerrar la app -->
   <Label [text]="usuario" class="valor"></Label>
   <Button text="Editar nombre" class="-primary" (tap)="editar()"></Button>
+
+  <!-- Token de Firebase Cloud Messaging (se usa para enviar notificaciones de prueba) -->
+  <Label text="Token de Firebase" class="etiqueta m-t-20"></Label>
+  <TextView [text]="token" editable="false" class="token"></TextView>
 </StackLayout>

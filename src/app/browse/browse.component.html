@@ -1,13 +1,27 @@
 <ActionBar class="action-bar">
   <NavigationButton visibility="hidden"></NavigationButton>
   <GridLayout columns="50, *">
-    <Label class="action-bar-title" text="Browse" colSpan="2"></Label>
+    <Label class="action-bar-title" text="Cámara y compartir" colSpan="2"></Label>
 
     <Label class="fas" text="&#xf0c9;" (tap)="onDrawerButtonTap()"></Label>
   </GridLayout>
 </ActionBar>
 
-<GridLayout class="page__content">
-  <Label class="page__content-icon far" text="&#xf1ea;"></Label>
-  <Label class="page__content-placeholder" text="<!-- Page content goes here -->"></Label>
-</GridLayout>
+<ScrollView>
+  <StackLayout class="p-20">
+    <!-- social-share: texto -->
+    <Label text="Compartir mi horario" class="titulo"></Label>
+    <Button text="Compartir texto" class="-primary" (tap)="compartirTexto()"></Button>
+
+    <!-- social-share: imagen (ícono de la app) -->
+    <Label text="Compartir una imagen" class="titulo"></Label>
+    <Image src="res://ic_materia" height="80" class="m-b-10"></Image>
+    <Button text="Compartir el logo" class="-primary" (tap)="compartirLogo()"></Button>
+
+    <!-- camera: tomar foto y compartirla con social-share -->
+    <Label text="Foto con la cámara" class="titulo"></Label>
+    <Button text="Tomar foto" class="-primary" (tap)="tomarFoto()"></Button>
+    <Image *ngIf="foto" [src]="foto" height="240" stretch="aspectFit" class="m-t-10"></Image>
+    <Button *ngIf="foto" text="Compartir la foto" class="-primary m-t-10" (tap)="compartirFoto()"></Button>
+  </StackLayout>
+</ScrollView>
